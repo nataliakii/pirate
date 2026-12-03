@@ -3,28 +3,84 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import {
+  DONATE_URL,
   EMAIL,
   EMAIL_MAILTO,
-  HERO_PHOTO,
   PHONE_LABEL,
   PHONE_TEL,
   copy,
+  shots,
   type Lang,
 } from "./copy";
 
+const CURRENT_SCALE = 1;
+const NEXT_SCALE = 0.2;
+
+function ReelCaption({
+  beat,
+  story,
+  punch,
+  close,
+}: {
+  beat: number;
+  story: readonly string[];
+  punch: readonly string[];
+  close: readonly string[];
+}) {
+  const punchStart = story.length;
+  const closeStart = punchStart + punch.length;
+
+  if (beat < punchStart) {
+    return (
+      <p className="reel-line" key={`story-${beat}`}>
+        <span className="reel-line-part is-live">{story[beat]}</span>
+      </p>
+    );
+  }
+
+  if (beat < closeStart) {
+    const count = beat - punchStart + 1;
+    const parts = punch.slice(0, count);
+    return (
+      <p className="reel-line reel-line-punch" key={`punch-${count}`}>
+        {parts.map((part, index) => (
+          <span
+            key={`${count}-${index}`}
+            className={
+              index === parts.length - 1
+                ? "reel-line-part is-live"
+                : "reel-line-part is-said"
+            }
+          >
+            {part}
+          </span>
+        ))}
+      </p>
+    );
+  }
+
+  const closeIndex = Math.min(beat - closeStart, close.length - 1);
+  return (
+    <p className="reel-line" key={`close-${closeIndex}`}>
+      <span className="reel-line-part is-live">{close[closeIndex]}</span>
+    </p>
+  );
+}
+
 export function PirateSite() {
-  const [lang, setLang] = useState<Lang>("ru");
+  const [lang, setLang] = useState<Lang>("el");
   const [copied, setCopied] = useState(false);
   const [linkCopied, setLinkCopied] = useState(false);
   const [showDock, setShowDock] = useState(false);
-  const photoRef = useRef<HTMLDivElement>(null);
-  const glowRef = useRef<HTMLDivElement>(null);
-  const markRef = useRef<HTMLDivElement>(null);
+  const [beat, setBeat] = useState(0);
+  const reelRef = useRef<HTMLElement>(null);
+  const itemsRef = useRef<Array<HTMLElement | null>>([]);
+  const beatRef = useRef(0);
   const t = copy[lang];
 
   useEffect(() => {
     const saved = window.localStorage.getItem("pirate-lang");
-    if (saved === "en" || saved === "ru") setLang(saved);
+    if (saved === "en" || saved === "el" || saved === "es") setLang(saved);
   }, []);
 
   useEffect(() => {
@@ -36,10 +92,11 @@ export function PirateSite() {
   useEffect(() => {
     const contact = document.getElementById("contact");
     const onScroll = () => {
-      const pastHero = window.scrollY > window.innerHeight * 0.7;
+      const reel = reelRef.current?.getBoundingClientRect();
+      const reelStillOpen = !!reel && reel.bottom > window.innerHeight * 0.92;
       const rect = contact?.getBoundingClientRect();
       const contactVisible = !!rect && rect.top < window.innerHeight * 0.78;
-      const next = pastHero && !contactVisible;
+      const next = !reelStillOpen && window.scrollY > 80 && !contactVisible;
       setShowDock((prev) => (prev === next ? prev : next));
     };
     onScroll();
@@ -54,28 +111,68 @@ export function PirateSite() {
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (media.matches) return;
+
     let frame = 0;
     const paint = () => {
-      const y = window.scrollY;
-      if (photoRef.current) {
-        photoRef.current.style.transform = `translate3d(0, ${y * 0.16}px, 0) scale(1.08)`;
-      }
-      if (glowRef.current) {
-        glowRef.current.style.transform = `translate3d(${y * -0.04}px, ${y * 0.05}px, 0)`;
-      }
-      if (markRef.current) {
-        markRef.current.style.transform = `translate3d(0, ${y * -0.28}px, 0)`;
+      const reel = reelRef.current;
+      const items = itemsRef.current;
+      if (!reel) return;
+
+      const rect = reel.getBoundingClientRect();
+      const span = Math.max(reel.offsetHeight - window.innerHeight, 1);
+      const progress = Math.min(1, Math.max(0, -rect.top / span));
+      const count = items.length;
+      const cursor = progress * Math.max(count - 1, 1);
+      const index = Math.min(count - 2, Math.max(0, Math.floor(cursor)));
+      const local = cursor - index;
+
+      items.forEach((item, i) => {
+        if (!item) return;
+        item.classList.remove("is-live", "is-current", "is-next", "is-prev");
+
+        if (i === index) {
+          const scale =
+            CURRENT_SCALE + (NEXT_SCALE - CURRENT_SCALE) * local;
+          item.style.transform = `scale(${scale})`;
+          item.style.zIndex = "4";
+          item.classList.add("is-live", "is-current");
+          if (local > 0.5) item.classList.remove("is-current");
+        } else if (i === index + 1) {
+          const scale =
+            NEXT_SCALE + (CURRENT_SCALE - NEXT_SCALE) * local;
+          item.style.transform = `scale(${scale})`;
+          item.style.zIndex = "5";
+          item.classList.add("is-live", "is-next");
+          if (local > 0.5) item.classList.add("is-current");
+        } else if (i === index - 1 && local < 0.15) {
+          item.style.transform = `scale(${NEXT_SCALE})`;
+          item.style.zIndex = "3";
+          item.classList.add("is-live", "is-prev");
+        } else {
+          item.style.transform = `scale(${NEXT_SCALE})`;
+          item.style.zIndex = "1";
+        }
+      });
+
+      const nextBeat = Math.min(count - 1, Math.max(0, Math.round(cursor)));
+      if (nextBeat !== beatRef.current) {
+        beatRef.current = nextBeat;
+        setBeat(nextBeat);
       }
     };
+
     const onScroll = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(paint);
     };
+
     paint();
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
     };
   }, []);
 
@@ -116,85 +213,105 @@ export function PirateSite() {
       <a className="skip" href="#story">
         {t.navStory}
       </a>
-      <header className="topbar">
-        <a className="brand" href="#top">
-          {t.brand}
-        </a>
-        <div className="top-actions">
-          <nav className="nav-links" aria-label={t.brand}>
+
+      <div className="lang" role="group" aria-label={t.langLabel}>
+        <button type="button" aria-pressed={lang === "el"} onClick={() => setLang("el")}>
+          EL
+        </button>
+        <button type="button" aria-pressed={lang === "en"} onClick={() => setLang("en")}>
+          EN
+        </button>
+        <button type="button" aria-pressed={lang === "es"} onClick={() => setLang("es")}>
+          ES
+        </button>
+      </div>
+
+      <nav className="desk-nav" aria-label={t.brand}>
+        <div className="desk-nav-inner">
+          <div className="desk-nav-links">
             <a href="#story">{t.navStory}</a>
             <a href="#contact">{t.navHome}</a>
             <a href="#share">{t.navShare}</a>
-          </nav>
-          <div className="lang" role="group" aria-label={t.langLabel}>
-            <button type="button" aria-pressed={lang === "ru"} onClick={() => setLang("ru")}>
-              RU
-            </button>
-            <button type="button" aria-pressed={lang === "en"} onClick={() => setLang("en")}>
-              EN
-            </button>
+          </div>
+          <div className="desk-nav-brand">
+            <a href="#top" className="brand-mark">
+              {t.brand}
+            </a>
           </div>
         </div>
-      </header>
+      </nav>
+
+      <a className="mobile-brand brand-mark" href="#top">
+        {t.brand}
+      </a>
+      <nav className="mobile-nav" aria-label={t.brand}>
+        <div className="mobile-nav-items">
+          <a href="#story">{t.navStory}</a>
+          <a href="#contact">{t.navHome}</a>
+          <a href="#share">{t.navShare}</a>
+        </div>
+      </nav>
 
       <main id="top">
-        <section className="hero">
-          <div className="hero-copy">
-            <p className="place">{t.place}</p>
-            <p className="kicker">{t.kicker}</p>
-            <h1>{t.title}</h1>
-            <p className="lead">{t.lead}</p>
-            <p className="aside">{t.aside}</p>
-            <div className="cta-row">
-              <a className="btn btn-call" href={PHONE_TEL}>
-                {t.call}
-              </a>
-              <a className="btn btn-write" href={EMAIL_MAILTO}>
-                {t.write}
-              </a>
-              <a className="btn btn-list" href={t.listingUrl} target="_blank" rel="noreferrer">
-                {t.listing}
-              </a>
-            </div>
-            <ul className="facts">
-              {t.facts.map((fact) => (
-                <li key={fact.k}>
-                  <span>{fact.k}</span>
-                  <strong>{fact.v}</strong>
-                </li>
+        <section
+          className="reel"
+          id="reel"
+          ref={reelRef}
+          style={{ height: `calc(${shots.length} * 100vh)` }}
+          aria-label={t.title}
+        >
+          <div className="reel-stage">
+            <div className="reel-carousel">
+              {shots.map((shot, index) => (
+                <figure
+                  className="reel-item"
+                  key={shot.src}
+                  ref={(node) => {
+                    itemsRef.current[index] = node;
+                  }}
+                >
+                  <div className="reel-item-media">
+                    <Image
+                      src={shot.src}
+                      alt={shot.alt[lang]}
+                      fill
+                      priority={index < 2}
+                      sizes="100vw"
+                    />
+                  </div>
+                </figure>
               ))}
-            </ul>
-          </div>
-          <div className="hero-frame" aria-hidden={false}>
-            <div className="layer-photo" ref={photoRef}>
-              <Image
-                src={HERO_PHOTO}
-                alt={t.photoAlt}
-                fill
-                priority
-                sizes="(min-width: 900px) 58vw, 100vw"
-              />
             </div>
-            <div className="layer-glow" ref={glowRef} />
-            <div className="layer-grain" />
-            <div className="layer-mark" ref={markRef} />
+
+            <ReelCaption
+              beat={beat}
+              story={t.reelLines}
+              punch={t.reelPunch}
+              close={t.reelClose}
+            />
+
+            <p className="reel-progress" aria-hidden="true">
+              {String(beat + 1).padStart(2, "0")} / {String(shots.length).padStart(2, "0")}
+            </p>
           </div>
         </section>
 
-        <section className="story" id="story">
-          <div>
-            <p className="eyebrow">{t.storyEyebrow}</p>
-            <h2>{t.storyTitle}</h2>
-          </div>
-          <p className="intro">{t.storyIntro}</p>
-          <div className="chapters">
-            {t.chapters.map((chapter) => (
-              <article className="chapter" key={chapter.title}>
-                <time>{chapter.date}</time>
-                <h3>{chapter.title}</h3>
-                <p>{chapter.body}</p>
-              </article>
-            ))}
+        <section className="panel" id="story">
+          <div className="panel-grid story-grid">
+            <div>
+              <p className="eyebrow">{t.storyEyebrow}</p>
+              <h2>{t.storyTitle}</h2>
+            </div>
+            <p className="panel-lead">{t.storyIntro}</p>
+            <div className="chapters">
+              {t.chapters.map((chapter) => (
+                <article className="chapter" key={chapter.title}>
+                  <time>{chapter.date}</time>
+                  <h3>{chapter.title}</h3>
+                  <p>{chapter.body}</p>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -202,75 +319,100 @@ export function PirateSite() {
           <p>{t.quote}</p>
         </section>
 
-        <section className="now">
-          <div>
-            <p className="eyebrow">{t.nowEyebrow}</p>
-            <h2>{t.nowTitle}</h2>
-          </div>
-          <div>
-            <p className="intro">{t.nowBody}</p>
-            <ul className="traits">
-              {t.traits.map((trait) => (
-                <li key={trait}>{trait}</li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        <section className="contact" id="contact">
-          <div>
-            <p className="eyebrow">{t.contactEyebrow}</p>
-            <h2>{t.contactTitle}</h2>
-            <p className="contact-body">{t.contactBody}</p>
-          </div>
-          <div className="contact-links">
-            <a href={PHONE_TEL}>
-              <strong>{t.call}</strong>
-              <span>{PHONE_LABEL}</span>
-            </a>
-            <a href={EMAIL_MAILTO}>
-              <strong>{t.write}</strong>
-              <span>{EMAIL}</span>
-            </a>
-            <a href={t.listingUrl} target="_blank" rel="noreferrer">
-              <strong>{t.listing}</strong>
-              <span>{t.listingUrl.replace("https://", "")}</span>
-            </a>
-            <a href="https://wa.me/380681003771" target="_blank" rel="noreferrer">
-              <strong>{t.whatsapp}</strong>
-              <span>wa.me/380681003771</span>
-            </a>
+        <section className="panel" id="now">
+          <div className="panel-grid now-grid">
+            <div>
+              <p className="eyebrow">{t.nowEyebrow}</p>
+              <h2>{t.nowTitle}</h2>
+            </div>
+            <div>
+              <p className="panel-lead">{t.nowBody}</p>
+              <ul className="traits">
+                {t.traits.map((trait) => (
+                  <li key={trait}>{trait}</li>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
 
-        <section className="share" id="share">
-          <p className="eyebrow">{t.shareEyebrow}</p>
-          <h2>{t.shareTitle}</h2>
-          <p className="intro">{t.shareHint}</p>
-          <div className="share-card">{t.shareText}</div>
-          <div className="share-actions">
-            <button className="ghost-btn" type="button" onClick={copyShare}>
-              {copied ? t.copied : t.copy}
-            </button>
-            <button className="ghost-btn alt" type="button" onClick={copyLink}>
-              {linkCopied ? t.linkCopied : t.copyLink}
-            </button>
-            <a className="ghost-btn alt" href={`https://t.me/share/url?url=${encodeURIComponent(t.listingUrl)}&text=${encodeURIComponent(t.lead)}`} target="_blank" rel="noreferrer">
-              {t.telegram}
-            </a>
-            <a className="ghost-btn alt" href={`https://wa.me/?text=${encodeURIComponent(t.shareText)}`} target="_blank" rel="noreferrer">
-              {t.whatsapp}
-            </a>
-            <button className="ghost-btn alt" type="button" onClick={nativeShare}>
-              {t.shareNative}
-            </button>
+        <section className="panel" id="contact">
+          <div className="panel-grid contact-grid">
+            <div>
+              <p className="eyebrow">{t.contactEyebrow}</p>
+              <h2>{t.contactTitle}</h2>
+              <p className="panel-lead">{t.contactBody}</p>
+            </div>
+            <div className="contact-links">
+              <a href={PHONE_TEL}>
+                <strong>{t.call}</strong>
+                <span>{PHONE_LABEL}</span>
+              </a>
+              <a href={EMAIL_MAILTO}>
+                <strong>{t.write}</strong>
+                <span>{EMAIL}</span>
+              </a>
+              <a href={DONATE_URL} target="_blank" rel="noreferrer">
+                <strong>{t.donate}</strong>
+                <span>{t.donateHint}</span>
+              </a>
+              <a href={t.listingUrl} target="_blank" rel="noreferrer">
+                <strong>{t.listing}</strong>
+                <span>{t.listingUrl.replace("https://", "")}</span>
+              </a>
+              <a href="https://wa.me/380681003771" target="_blank" rel="noreferrer">
+                <strong>{t.whatsapp}</strong>
+                <span>wa.me/380681003771</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section className="panel" id="share">
+          <div className="panel-grid">
+            <div>
+              <p className="eyebrow">{t.shareEyebrow}</p>
+              <h2>{t.shareTitle}</h2>
+              <p className="panel-lead">{t.shareHint}</p>
+              <div className="share-card">{t.shareText}</div>
+              <div className="share-actions">
+                <button className="ghost-btn" type="button" onClick={copyShare}>
+                  {copied ? t.copied : t.copy}
+                </button>
+                <button className="ghost-btn alt" type="button" onClick={copyLink}>
+                  {linkCopied ? t.linkCopied : t.copyLink}
+                </button>
+                <a
+                  className="ghost-btn alt"
+                  href={`https://t.me/share/url?url=${encodeURIComponent(t.listingUrl)}&text=${encodeURIComponent(t.lead)}`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {t.telegram}
+                </a>
+                <a
+                  className="ghost-btn alt"
+                  href={`https://wa.me/?text=${encodeURIComponent(t.shareText)}`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {t.whatsapp}
+                </a>
+                <a className="ghost-btn" href={DONATE_URL} target="_blank" rel="noreferrer">
+                  {t.donate}
+                </a>
+                <button className="ghost-btn alt" type="button" onClick={nativeShare}>
+                  {t.shareNative}
+                </button>
+              </div>
+            </div>
           </div>
         </section>
       </main>
 
       <footer className="site-footer">
         <span>{t.footer}</span>
-        <a href={t.listingUrl}>kalikratia.com</a>
+        <a href={t.listingUrl}>pirate-cat.nataliaki.eu</a>
       </footer>
 
       <div className={showDock ? "dock dock-on" : "dock"}>
@@ -280,8 +422,8 @@ export function PirateSite() {
         <a className="mail" href={EMAIL_MAILTO}>
           {t.write}
         </a>
-        <a className="wa" href="https://wa.me/380681003771" target="_blank" rel="noreferrer">
-          {t.whatsapp}
+        <a className="donate" href={DONATE_URL} target="_blank" rel="noreferrer">
+          {t.donate}
         </a>
       </div>
     </>

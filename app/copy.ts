@@ -1,103 +1,260 @@
 export const HERO_PHOTO =
   "https://res.cloudinary.com/dn513dy1y/image/upload/v1796122623/NK-site/listings/adoption/little-pirate-kitten/j5xait3so0ylcnh1a6jz.jpg";
 
-export const LISTING_URL =
-  "https://kalikratia.com/ru/animals/adoption/little-pirate-kitten";
+export const SITE_URL = "https://pirate-cat.nataliaki.eu";
 
 export const PHONE_TEL = "tel:+380681003771";
 export const PHONE_LABEL = "+380 68 100 37 71";
 export const EMAIL = "nataliakireewa@gmail.com";
 export const EMAIL_MAILTO = "mailto:nataliakireewa@gmail.com";
+export const DONATE_URL = "https://send.monobank.ua/jar/8mxMUKnQnP";
 
-export type Lang = "ru" | "en";
+export type Lang = "el" | "en" | "es";
+
+export const shots: {
+  src: string;
+  alt: Record<Lang, string>;
+}[] = [
+  {
+    src: "https://res.cloudinary.com/a3d6rjaj/image/upload/v1787043636/NK-site/listings/adoption/little-pirate-kitten/photo-1.jpg",
+    alt: {
+      el: "Ο μικροσκοπικός Πειρατής δίπλα στα μπολ του",
+      en: "Tiny Pirate standing by his bowls",
+      es: "El diminuto Pirata junto a sus platos",
+    },
+  },
+  {
+    src: "/pirate/02-vet.jpg",
+    alt: {
+      el: "Ο Πειρατής δίπλα σε ανοιχτό κονσέρβα φαγητού",
+      en: "Pirate beside an open can of wet food",
+      es: "Pirata junto a una lata abierta de comida",
+    },
+  },
+  {
+    src: "https://res.cloudinary.com/a3d6rjaj/image/upload/v1787043638/NK-site/listings/adoption/little-pirate-kitten/photo-3.jpg",
+    alt: {
+      el: "Ο Πειρατής μικρός, με το ένα μάτι βαριά φλεγμονώδες",
+      en: "Tiny Pirate, one eye badly inflamed",
+      es: "El pequeño Pirata, con un ojo muy inflamado",
+    },
+  },
+  {
+    src: "https://res.cloudinary.com/a3d6rjaj/image/upload/v1787043639/NK-site/listings/adoption/little-pirate-kitten/photo-4.jpg",
+    alt: {
+      el: "Ο μικρός Πειρατής κοιτάζει πάνω, αυτιά όρθια",
+      en: "Little Pirate looking up, ears up",
+      es: "El pequeño Pirata mira hacia arriba, orejas alzadas",
+    },
+  },
+  {
+    src: "/pirate/01-tiny.jpg",
+    alt: {
+      el: "Ο μικροσκοπικός Πειρατής δίπλα στα μπολ του",
+      en: "Tiny Pirate standing by his bowls",
+      es: "El diminuto Pirata junto a sus platos",
+    },
+  },
+  {
+    src: "https://res.cloudinary.com/a3d6rjaj/image/upload/v1787043642/NK-site/listings/adoption/little-pirate-kitten/tnhptdf9accpdeqnjtjd.jpg",
+    alt: {
+      el: "Ο Πειρατής στη στέγη ενός μικρού σπιτιού στην αυλή",
+      en: "Pirate on a little roof in the yard",
+      es: "Pirata en el tejado de una casita en el patio",
+    },
+  },
+  {
+    src: "https://res.cloudinary.com/a3d6rjaj/image/upload/v1787043637/NK-site/listings/adoption/little-pirate-kitten/photo-2.jpg",
+    alt: {
+      el: "Ο Πειρατής δίπλα σε κορίτσια που ζωγραφίζουν",
+      en: "Pirate sitting beside girls who are drawing",
+      es: "Pirata junto a niñas que están dibujando",
+    },
+  },
+  {
+    src: "/pirate/06-portrait.jpg",
+    alt: {
+      el: "Πορτρέτο του Πειρατή στην αγκαλιά",
+      en: "Portrait of Pirate held in someone's arms",
+      es: "Retrato de Pirata en brazos",
+    },
+  },
+  {
+    src: "https://res.cloudinary.com/a3d6rjaj/image/upload/v1787043640/NK-site/listings/adoption/little-pirate-kitten/glsvfww40isu4o3flakh.jpg",
+    alt: {
+      el: "Ο Πειρατής χασμουριέται ξαπλωμένος στο τραπέζι",
+      en: "Pirate yawning, stretched on a table",
+      es: "Pirata bostezando, estirado en una mesa",
+    },
+  },
+  {
+    src: "https://res.cloudinary.com/a3d6rjaj/image/upload/v1787043646/NK-site/listings/adoption/little-pirate-kitten/update-2026-07-27-4.jpg",
+    alt: {
+      el: "Ο Πειρατής παίζει στο κάθισμα αυτοκινήτου",
+      en: "Pirate playing on a car seat",
+      es: "Pirata jugando en el asiento del coche",
+    },
+  },
+  {
+    src: "https://res.cloudinary.com/dn513dy1y/image/upload/v1796122625/NK-site/listings/adoption/little-pirate-kitten/pe4xyomeaewyphjg8svj.jpg",
+    alt: {
+      el: "Ο Πειρατής απλώνει το πόδι σε ριγέ σχοινί",
+      en: "Pirate reaching for a striped rope on a seat",
+      es: "Pirata alarga la pata hacia una cuerda a rayas",
+    },
+  },
+  {
+    src: "https://res.cloudinary.com/dn513dy1y/image/upload/v1796122628/NK-site/listings/adoption/little-pirate-kitten/em4d2f5jkml8f2h7k3w9.jpg",
+    alt: {
+      el: "Ο Πειρατής ξαπλωμένος σε ξύλινο τραπέζι",
+      en: "Pirate stretched out on a wooden table",
+      es: "Pirata estirado en una mesa de madera",
+    },
+  },
+  {
+    src: "https://res.cloudinary.com/dn513dy1y/image/upload/v1796122624/NK-site/listings/adoption/little-pirate-kitten/d6gcjvp2r2iyciphyi7p.jpg",
+    alt: {
+      el: "Ένα κορίτσι αγκαλιάζει τον νυσταγμένο Πειρατή",
+      en: "A girl hugging a sleepy Pirate",
+      es: "Una niña abraza al Pirata dormido",
+    },
+  },
+  {
+    src: "https://res.cloudinary.com/dn513dy1y/image/upload/v1796122627/NK-site/listings/adoption/little-pirate-kitten/qxf9tzkyciamj3wu5j8h.jpg",
+    alt: {
+      el: "Ένα κορίτσι κρατάει τον Πειρατή στην αγκαλιά",
+      en: "A girl holding Pirate",
+      es: "Una niña sostiene a Pirata en brazos",
+    },
+  },
+  {
+    src: "https://res.cloudinary.com/dn513dy1y/image/upload/v1796122623/NK-site/listings/adoption/little-pirate-kitten/j5xait3so0ylcnh1a6jz.jpg",
+    alt: {
+      el: "Ο Πειρατής δίπλα σε κορίτσι μπροστά σε λαχανί τοίχο",
+      en: "Pirate beside a girl against a lime wall",
+      es: "Pirata junto a una niña frente a una pared verde lima",
+    },
+  },
+  {
+    src: "https://res.cloudinary.com/dn513dy1y/image/upload/v1796122492/NK-site/listings/adoption/little-pirate-kitten/gspowrvoauibtykdr6ey.jpg",
+    alt: {
+      el: "Ο Πειρατής ξαπλωμένος σε ψάθινη καρέκλα",
+      en: "Pirate lying on a woven chair",
+      es: "Pirata tumbado en una silla de mimbre",
+    },
+  },
+];
 
 export const copy = {
-  ru: {
-    htmlLang: "ru",
-    metaTitle: "Пират — рыжий котёнок ищет дом",
+  el: {
+    htmlLang: "el",
+    metaTitle: "Πειρατής — κοκκινόξανθο γατάκι ψάχνει σπίτι",
     metaDescription:
-      "Пират, рыжий котёнок 7 месяцев из Неа Калликратии. Один глаз не видит. Привит, есть ветпаспорт. Ищет дом. +380681003771",
-    brand: "Пират",
-    langLabel: "Язык",
-    navStory: "История",
-    navHome: "Дом",
-    navShare: "Поделиться",
-    place: "Неа Калликратия · Халкидики · Греция",
+      "Ο Πειρατής, κοκκινόξανθο γατάκι 7 μηνών στη Νέα Καλλικράτεια. Το ένα μάτι δεν βλέπει. Εμβολιασμένος, με βιβλιάριο. Ψάχνει σπίτι. +380681003771",
+    brand: "Πειρατής",
+    langLabel: "Γλώσσα",
+    navStory: "Ιστορία",
+    navHome: "Σπίτι",
+    navShare: "Share",
+    place: "Νέα Καλλικράτεια · Χαλκιδική · Ελλάδα",
     kicker: "Little Pirate",
-    title: "Пират",
-    lead: "Ему не нужны два глаза, чтобы любить всем сердцем.",
-    aside:
-      "Рыжий мальчик, 7 месяцев и 2 кг. Нашли под машиной. Сейчас он снова лечится — и ждёт своих людей.",
-    call: "Позвонить",
-    write: "Написать",
-    listing: "Анкета на Kalikratia",
-    photoAlt:
-      "Рыжий котёнок Пират сидит рядом с девочкой на фоне салатовой стены",
-    facts: [
-      { k: "Возраст", v: "7 месяцев" },
-      { k: "Вес", v: "2 кг" },
-      { k: "Окрас", v: "рыжий" },
-      { k: "Пол", v: "мальчик" },
+    title: "Πειρατής",
+    lead: "Ίσως είσαι εσύ.",
+    reelLines: [
+      "Με την κόρη μου. Κάτω από αυτοκίνητο. Ζέστη.",
+      "400 γραμμάρια.",
+      "Τον πήγαμε να φύγει ήρεμα.",
+      "Δεν ήταν έτοιμος.",
+      "Το ένα μάτι βαριά φλεγμονή.",
+      "Ακόμα μικροσκοπικός.",
+      "Κρατιέται.",
+      "Με αυτό το μάτι δεν θα ξαναδεί.",
+      "Τα πάει καλά με παιδιά, σκύλους και γάτες.",
+      "Ξέρει την άμμο. Τρυφερός.",
+      "Εμβόλιο και βιβλιάριο έτοιμα.",
+      "Παίζει. Ένα μάτι φτάνει.",
+      "Γεμάτος ζωή.",
+      "Επτά μηνών. Δύο κιλά.",
     ],
-    storyEyebrow: "Как он стал Пиратом",
-    storyTitle: "Сначала был холод. Потом — обед. Потом — имя.",
+    reelPunch: [
+      "Δεν έχει το ένα μάτι,",
+      "και μάλλον έχει ξοδέψει τις μισές από τις 9 ζωές του —",
+      "αλλά του χρειάζεται μόνο",
+      "μία αγαπημένη οικογένεια.",
+    ],
+    reelClose: ["Ίσως είσαι εσύ.", "Νέα Καλλικράτεια. Γράψε."],
+
+    aside:
+      "Κοκκινόξανθος, 7 μηνών, 2 κιλά, ένα μάτι. Νέα Καλλικράτεια. Αν σου μιλάει — γράψε.",
+    call: "Κάλεσε",
+    contactBtn: "Επικοινωνία",
+    write: "Γράψε στον Πειρατή",
+    donate: "Δωρεά",
+    donateHint: "send.monobank.ua",
+    listing: "Ιστότοπος",
+    photoAlt:
+      "Το κοκκινόξανθο γατάκι Πειρατής δίπλα σε κορίτσι μπροστά σε λαχανί τοίχο",
+    facts: [
+      { k: "Ηλικία", v: "7 μηνών" },
+      { k: "Βάρος", v: "2 κιλά" },
+      { k: "Χρώμα", v: "κοκκινόξανθο" },
+      { k: "Φύλο", v: "αρσενικό" },
+    ],
+    storyEyebrow: "Πώς έγινε Πειρατής",
+    storyTitle: "Τον βρήκαμε στη ζέστη. Τον πήγαμε να φύγει. Δεν ήταν έτοιμος.",
     storyIntro:
-      "Его нашли под машиной в Неа Калликратии: крошечного, истощённого, с одним сильно воспалённым глазом. Люди, которые его подобрали, боялись, что он не выживет. Он выжил. Дом у него всё ещё впереди.",
+      "Εγώ και η κόρη μου τον βρήκαμε κάτω από αυτοκίνητο στη Νέα Καλλικράτεια, μέσα στη ζέστη: μικροσκοπικό, εξαντλημένο, με το ένα μάτι βαριά φλεγμονώδες. Φαινόταν τόσο άσχημα που τον πήγαμε στον κτηνίατρο για έναν ανώδυνο θάνατο. Δεν ήταν έτοιμος γι’ αυτό.",
     chapters: [
       {
-        date: "Начало",
-        title: "600 граммов под машиной",
-        body: "Ему было около двух месяцев. Один глаз закрыло воспаление, он ничего им не видел. Его сразу отвезли к ветеринару.",
+        date: "Η αρχή",
+        title: "400 γραμμάρια κάτω από αυτοκίνητο",
+        body: "Ήταν περίπου δύο μηνών και ζύγιζε γύρω στα 400 γραμμάρια. Η φλεγμονή είχε κλείσει το ένα μάτι. Τον μαζέψαμε μαζί με την κόρη μου και φύγαμε κατευθείαν για τον κτηνίατρο — πιστεύοντας ότι αυτό που μπορούσαμε να του προσφέρουμε ήταν μια ήρεμη έξοδος.",
       },
       {
-        date: "В очереди",
-        title: "Он поел — и решил жить",
-        body: "Пока ждали приёма, ему предложили еду. Он ел с таким аппетитом, будто выбрал остаться.",
+        date: "Στον κτηνίατρο",
+        title: "Ήρθε για να φύγει — και έμεινε",
+        body: "Πήγαμε για ευθανασία. Του έδωσαν φαγητό όσο περιμέναμε. Έφαγε με τέτοια όρεξη που έγινε ξεκάθαρο: δεν ήταν έτοιμος να φύγει. Έτσι άρχισε να ζει.",
       },
       {
-        date: "27 июля 2026",
-        title: "Операция не нужна",
-        body: "Ветеринар сказал: глаз заживает сам. Видеть им Пират больше не будет. Одним глазом он справляется — ему помогают слух и чутьё. Тогда же сделали прививку и оформили ветпаспорт. Он был игривый, любопытный и полон жизни.",
-      },
-      {
-        date: "29 ноября 2026",
-        title: "Его забрали из карантина",
-        body: "В приюте вспыхнул кошачий грипп. Пирата срочно вернули. Снова лечение: грипп, ушной клещ и глисты. Он настоящий борец и по-прежнему ждёт дом, в котором будет в безопасности.",
+        date: "29 Νοεμβρίου 2026",
+        title: "Πίσω από την καραντίνα",
+        body: "Στο καταφύγιο ξέσπασε γρίπη των γατών. Τον πήραμε πίσω επειγόντως. Ξανά θεραπεία: γρίπη, ακάρεα αυτιών και σκουλήκια. Είναι μαχητής και ακόμα περιμένει ένα σπίτι όπου θα είναι ασφαλής.",
       },
     ],
-    quote: "Ему не нужны два глаза. Ему нужна одна семья.",
-    nowEyebrow: "Сейчас",
-    nowTitle: "Он уже умеет быть чьим-то котом.",
+    quote: "Ίσως είσαι εσύ.",
+    nowEyebrow: "Τώρα",
+    nowTitle: "Το υπόλοιπο είναι δικό σου.",
     nowBody:
-      "Ласковый, игривый, доверчивый, лоток знает. В анкете он отмечен как готовый к переезду, привитый и ладящий с детьми, собаками и кошками. Последнее обновление честное: после карантина лечение ещё нужно. Если можете забрать его — позвоните или напишите. Если не можете, перешлите эту страницу. Иногда дом находится именно так.",
+      "Τρυφερός, παιχνιδιάρης, εμπιστευτικός, ξέρει την άμμο. Στην αγγελία είναι έτοιμος για υιοθεσία, εμβολιασμένος και συμβατός με παιδιά, σκύλους και γάτες. Η τελευταία ενημέρωση είναι ειλικρινής: μετά την καραντίνα η θεραπεία συνεχίζεται. Αν μπορείς να τον πάρεις — κάλεσε ή γράψε. Αν όχι, στείλε αυτή τη σελίδα. Μερικές φορές έτσι βρίσκεται το σπίτι.",
     traits: [
-      "Привит, есть ветпаспорт",
-      "Домашний короткошёрстный",
-      "Ладит с детьми, собаками и кошками",
-      "Знает лоток",
-      "Лечение после карантина ещё идёт",
+      "Εμβολιασμένος, με βιβλιάριο",
+      "Οικόσιτος κοντότριχος",
+      "Τα πάει καλά με παιδιά, σκύλους και γάτες",
+      "Ξέρει την άμμο",
+      "Η θεραπεία μετά την καραντίνα συνεχίζεται",
     ],
-    contactEyebrow: "Найти его людей",
-    contactTitle: "Один звонок. Или одно письмо.",
+    contactEyebrow: "Χωρίς μεγάλα λόγια",
+    contactTitle: "Αν ναι — ήδη περιμένει.",
     contactBody:
-      "Пират в Неа Калликратии, Халкидики. Отвечает Наталья — тот же телефон и та же почта, что в анкете.",
-    shareEyebrow: "Пусть его увидят",
-    shareTitle: "Текст, который можно сразу отправить",
-    shareHint: "Скопируйте и опубликуйте где угодно. Ссылка на анкету уже внутри.",
-    copied: "Скопировано",
-    copy: "Скопировать текст",
-    shareNative: "Поделиться",
-    copyLink: "Скопировать ссылку",
-    linkCopied: "Ссылка скопирована",
+      "Ο Πειρατής είναι στη Νέα Καλλικράτεια, Χαλκιδική. Απαντά η Natasha — το ίδιο τηλέφωνο και το ίδιο email με την αγγελία. Βοηθάμε με τη μεταφορά οπουδήποτε.",
+    shareEyebrow: "Ας τον δουν",
+    shareTitle: "Κείμενο έτοιμο να σταλεί",
+    shareHint: "Αντίγραψέ το και δημοσίευσέ το όπου θες. Ο σύνδεσμος της αγγελίας είναι μέσα.",
+    copied: "Αντιγράφηκε",
+    copy: "Αντιγραφή κειμένου",
+    shareNative: "Κοινοποίηση",
+    copyLink: "Αντιγραφή συνδέσμου",
+    linkCopied: "Ο σύνδεσμος αντιγράφηκε",
     whatsapp: "WhatsApp",
     telegram: "Telegram",
-    listingUrl: "https://kalikratia.com/ru/animals/adoption/little-pirate-kitten",
-    footer: "Пират · Неа Калликратия · ищет дом",
-    shareText: `Пират ищет дом. Рыжий котёнок, 7 месяцев, 2 кг, Неа Калликратия, Халкидики. Один глаз не видит: операция не понадобилась, он зажил сам. Привит, есть ветпаспорт. После карантина в приюте его снова лечат от кошачьего гриппа, ушного клеща и глистов. Он ласковый и очень ждёт своих людей.
+    listingUrl: SITE_URL,
+    footer: "Πειρατής · Νέα Καλλικράτεια · ψάχνει σπίτι",
+    shareText: `Ο Πειρατής ψάχνει σπίτι. Κοκκινόξανθο γατάκι, 7 μηνών, 2 κιλά, Νέα Καλλικράτεια, Χαλκιδική. Τον βρήκαμε με την κόρη μου κάτω από αυτοκίνητο στη ζέστη και τον πήγαμε στον κτηνίατρο για ανώδυνο θάνατο — αλλά δεν ήταν έτοιμος. Είναι εμβολιασμένος και έχει βιβλιάριο υγείας. Μετά από καραντίνα γρίπης στο καταφύγιο τον θεραπεύουν ξανά για γρίπη γάτας, ακάρεα αυτιών και σκουλήκια. Δεν έχει το ένα μάτι, και μάλλον έχει ξοδέψει τις μισές από τις 9 ζωές του — αλλά του χρειάζεται μόνο μία αγαπημένη οικογένεια.
 
-Позвонить: +380681003771
-Почта: nataliakireewa@gmail.com
-Анкета: https://kalikratia.com/ru/animals/adoption/little-pirate-kitten`,
+Κάλεσε: +380681003771
+Email: nataliakireewa@gmail.com
+Δωρεά: ${DONATE_URL}
+Ιστότοπος: ${SITE_URL}`,
   },
   en: {
     htmlLang: "en",
@@ -110,14 +267,41 @@ export const copy = {
     navHome: "Home",
     navShare: "Share",
     place: "Nea Kallikratia · Halkidiki · Greece",
-    kicker: "Пират",
+    kicker: "Πειρατής",
     title: "Little Pirate",
-    lead: "He does not need two eyes to love with all his heart.",
+    lead: "Maybe it's you.",
+    reelLines: [
+      "With my daughter. Under a car. Heat.",
+      "400 grams.",
+      "We took him to let him go gently.",
+      "He wasn't ready.",
+      "One eye badly inflamed.",
+      "Still tiny.",
+      "Holding on.",
+      "That eye will not see again.",
+      "Fine with children, dogs, and cats.",
+      "Litter trained. Affectionate.",
+      "Vaccinated, pet passport done.",
+      "He plays. One eye is enough.",
+      "Full of life.",
+      "Seven months. Two kilos.",
+    ],
+    reelPunch: [
+      "He doesn't have one eye,",
+      "and has probably used up half of his 9 lives —",
+      "but he just needs",
+      "one loving family.",
+    ],
+    reelClose: ["Maybe it's you.", "Nea Kallikratia. Write."],
+
     aside:
-      "A ginger boy, 7 months and 2 kg. Found under a car. He is in treatment again — and still waiting for his people.",
+      "Ginger, 7 months, 2 kg, one eye. Nea Kallikratia. If that lands — write.",
     call: "Call",
-    write: "Email",
-    listing: "Kalikratia listing",
+    contactBtn: "Contact",
+    write: "Write to Pirate",
+    donate: "Donate",
+    donateHint: "send.monobank.ua",
+    listing: "Website",
     photoAlt:
       "Ginger kitten Little Pirate sitting beside a young girl against a lime-green wall",
     facts: [
@@ -127,34 +311,29 @@ export const copy = {
       { k: "Sex", v: "male" },
     ],
     storyEyebrow: "How he became Pirate",
-    storyTitle: "First the cold. Then a meal. Then a name.",
+    storyTitle: "We found him in the heat. We took him to let go. He wasn't ready.",
     storyIntro:
-      "He was found under a car in Nea Kallikratia: tiny, exhausted, one eye badly infected. The people who picked him up feared he would not survive. He did. A home is still ahead of him.",
+      "My daughter and I found him under a car in Nea Kallikratia, in the heat: tiny, exhausted, one eye badly infected. He looked so bad that we took him to the vet for a painless death. He wasn't ready for that.",
     chapters: [
       {
         date: "The beginning",
-        title: "600 grams under a car",
-        body: "He was about two months old. Inflammation had closed one eye, and he could not see with it. They took him straight to the vet.",
+        title: "400 grams under a car",
+        body: "He was about two months old and weighed around 400 grams. Inflammation had closed one eye. My daughter and I picked him up and went straight to the vet — believing the kindest thing we could offer was a quiet way out.",
       },
       {
-        date: "In the waiting room",
-        title: "He ate — and chose to stay",
-        body: "While they waited to be seen, they offered him food. He ate with such appetite it felt as if he had decided to live.",
-      },
-      {
-        date: "27 July 2026",
-        title: "Surgery was not needed",
-        body: "The vet said the eye was healing on its own. It will not see again. Little Pirate manages with one eye, helped by his hearing and sense of smell. He was vaccinated and given a pet passport. He was playful, curious, and full of life.",
+        date: "At the vet",
+        title: "Brought to leave — and he stayed",
+        body: "We came for euthanasia. They offered him food while we waited. He ate with such appetite that it became clear: he was not ready to go. That is how he began to live.",
       },
       {
         date: "29 November 2026",
         title: "Brought back from quarantine",
-        body: "Cat flu broke out at the shelter. He was taken back urgently. He needed treatment again: cat flu, ear mites, and worms. He is a fighter, and he still needs a home where he can feel safe.",
+        body: "Cat flu broke out at the shelter. We took him back urgently. He needed treatment again: cat flu, ear mites, and worms. He is a fighter, and he still needs a home where he can feel safe.",
       },
     ],
-    quote: "He does not need two eyes. He needs one family.",
+    quote: "Maybe it's you.",
     nowEyebrow: "Right now",
-    nowTitle: "He already knows how to be someone’s cat.",
+    nowTitle: "The rest is yours.",
     nowBody:
       "Affectionate, playful, trusting, and litter trained. His listing marks him ready for a home, vaccinated, and fine with children, dogs, and cats. The latest update is honest: after quarantine, treatment is still underway. If you can take him, call or write. If you cannot, send this page on. Sometimes that is how a home is found.",
     traits: [
@@ -164,10 +343,10 @@ export const copy = {
       "Litter trained",
       "Still in treatment after quarantine",
     ],
-    contactEyebrow: "Find his people",
-    contactTitle: "One call. Or one letter.",
+    contactEyebrow: "No big speech",
+    contactTitle: "If it is, he's already waiting.",
     contactBody:
-      "Little Pirate is in Nea Kallikratia, Halkidiki. Natalia answers — the same phone and email as on the listing.",
+      "Little Pirate is in Nea Kallikratia, Halkidiki. Natasha answers — the same phone and email as on the listing. We can help with transport anywhere.",
     shareEyebrow: "Let people see him",
     shareTitle: "A note you can post as it is",
     shareHint: "Copy it anywhere. The listing link is already inside.",
@@ -178,12 +357,123 @@ export const copy = {
     linkCopied: "Link copied",
     whatsapp: "WhatsApp",
     telegram: "Telegram",
-    listingUrl: "https://kalikratia.com/en/animals/adoption/little-pirate-kitten",
+    listingUrl: SITE_URL,
     footer: "Little Pirate · Nea Kallikratia · looking for a home",
-    shareText: `Little Pirate needs a home. Ginger kitten, 7 months, 2 kg, in Nea Kallikratia, Halkidiki. One eye no longer sees: surgery was not needed, it healed on its own. He is vaccinated and has a pet passport. After a shelter flu quarantine he is being treated again for cat flu, ear mites and worms. He is affectionate, and he is still waiting for his people.
+    shareText: `Little Pirate needs a home. Ginger kitten, 7 months, 2 kg, in Nea Kallikratia, Halkidiki. My daughter and I found him under a car in the heat and took him to the vet for a painless death — but he wasn't ready. He is vaccinated and has a pet passport. After a shelter flu quarantine he is being treated again for cat flu, ear mites and worms. He doesn't have one eye, and has probably used up half of his 9 lives — but he just needs one loving family.
 
 Call: +380681003771
 Email: nataliakireewa@gmail.com
-Listing: https://kalikratia.com/en/animals/adoption/little-pirate-kitten`,
+Donate: ${DONATE_URL}
+Website: ${SITE_URL}`,
+  },
+  es: {
+    htmlLang: "es",
+    metaTitle: "Pequeño Pirata — un gatito pelirrojo busca hogar",
+    metaDescription:
+      "Pequeño Pirata, gatito pelirrojo de 7 meses en Nea Kallikratia. Un ojo ya no ve. Vacunado, con pasaporte. Busca hogar. +380681003771",
+    brand: "Pirata",
+    langLabel: "Idioma",
+    navStory: "Historia",
+    navHome: "Hogar",
+    navShare: "Share",
+    place: "Nea Kallikratia · Halkidiki · Grecia",
+    kicker: "Little Pirate",
+    title: "Pequeño Pirata",
+    lead: "Quizá eres tú.",
+    reelLines: [
+      "Con mi hija. Bajo un coche. Calor.",
+      "400 gramos.",
+      "Lo llevamos para dejarlo ir en paz.",
+      "No estaba listo.",
+      "Un ojo muy inflamado.",
+      "Todavía diminuto.",
+      "Aguanta.",
+      "Ese ojo no volverá a ver.",
+      "Se lleva bien con niños, perros y gatos.",
+      "Usa el arenero. Cariñoso.",
+      "Vacunado, con pasaporte listo.",
+      "Juega. Con un ojo le basta.",
+      "Lleno de vida.",
+      "Siete meses. Dos kilos.",
+    ],
+    reelPunch: [
+      "No tiene un ojo,",
+      "y probablemente ha gastado la mitad de sus 9 vidas —",
+      "pero solo necesita",
+      "una familia que lo quiera.",
+    ],
+    reelClose: ["Quizá eres tú.", "Nea Kallikratia. Escribe."],
+
+    aside:
+      "Pelirrojo, 7 meses, 2 kg, un ojo. Nea Kallikratia. Si te llega — escribe.",
+    call: "Llamar",
+    contactBtn: "Contacto",
+    write: "Escribir a Pirata",
+    donate: "Donar",
+    donateHint: "send.monobank.ua",
+    listing: "Web",
+    photoAlt:
+      "El gatito pelirrojo Pirata junto a una niña frente a una pared verde lima",
+    facts: [
+      { k: "Edad", v: "7 meses" },
+      { k: "Peso", v: "2 kg" },
+      { k: "Color", v: "pelirrojo" },
+      { k: "Sexo", v: "macho" },
+    ],
+    storyEyebrow: "Cómo se convirtió en Pirata",
+    storyTitle: "Lo encontramos en el calor. Lo llevamos para dejarlo ir. No estaba listo.",
+    storyIntro:
+      "Mi hija y yo lo encontramos bajo un coche en Nea Kallikratia, con mucho calor: diminuto, agotado, con un ojo gravemente infectado. Estaba tan mal que lo llevamos al veterinario para una muerte sin dolor. No estaba listo para eso.",
+    chapters: [
+      {
+        date: "El comienzo",
+        title: "400 gramos bajo un coche",
+        body: "Tenía unos dos meses y pesaba alrededor de 400 gramos. La inflamación le había cerrado un ojo. Lo recogimos con mi hija y fuimos directo al veterinario — creyendo que lo más bondadoso que podíamos ofrecerle era una salida en paz.",
+      },
+      {
+        date: "En el veterinario",
+        title: "Llegó para irse — y se quedó",
+        body: "Fuimos por eutanasia. Le dieron comida mientras esperábamos. Comió con tantas ganas que quedó claro: no estaba listo para irse. Así empezó a vivir.",
+      },
+      {
+        date: "29 de noviembre de 2026",
+        title: "De vuelta de la cuarentena",
+        body: "Hubo un brote de gripe felina en el refugio. Lo trajimos de vuelta con urgencia. Otra vez tratamiento: gripe felina, ácaros de oído y gusanos. Es un luchador y todavía espera un hogar donde sentirse seguro.",
+      },
+    ],
+    quote: "Quizá eres tú.",
+    nowEyebrow: "Ahora",
+    nowTitle: "El resto es tuyo.",
+    nowBody:
+      "Cariñoso, juguetón, confiado y usa el arenero. En el anuncio figura listo para adopción, vacunado y compatible con niños, perros y gatos. La última actualización es honesta: tras la cuarentena, el tratamiento sigue. Si puedes llevarlo, llama o escribe. Si no, comparte esta página. A veces así se encuentra un hogar.",
+    traits: [
+      "Vacunado, con pasaporte",
+      "Doméstico de pelo corto",
+      "Se lleva bien con niños, perros y gatos",
+      "Usa el arenero",
+      "El tratamiento tras la cuarentena continúa",
+    ],
+    contactEyebrow: "Sin grandes discursos",
+    contactTitle: "Si es así — ya espera.",
+    contactBody:
+      "Pirata está en Nea Kallikratia, Halkidiki. Responde Natasha — el mismo teléfono y el mismo email que en el anuncio. Ayudamos con el transporte a cualquier lugar.",
+    shareEyebrow: "Que lo vean",
+    shareTitle: "Texto listo para enviar",
+    shareHint: "Cópialo y publícalo donde quieras. El enlace del anuncio ya va dentro.",
+    copied: "Copiado",
+    copy: "Copiar texto",
+    shareNative: "Compartir",
+    copyLink: "Copiar enlace",
+    linkCopied: "Enlace copiado",
+    whatsapp: "WhatsApp",
+    telegram: "Telegram",
+    listingUrl: SITE_URL,
+    footer: "Pirata · Nea Kallikratia · busca hogar",
+    shareText: `Pequeño Pirata busca hogar. Gatito pelirrojo, 7 meses, 2 kg, en Nea Kallikratia, Halkidiki. Lo encontramos con mi hija bajo un coche en el calor y lo llevamos al veterinario para una muerte sin dolor — pero no estaba listo. Está vacunado y tiene pasaporte. Tras una cuarentena por gripe en el refugio lo tratan otra vez por gripe felina, ácaros de oído y gusanos. No tiene un ojo, y probablemente ha gastado la mitad de sus 9 vidas — pero solo necesita una familia que lo quiera.
+
+Llamar: +380681003771
+Email: nataliakireewa@gmail.com
+Donar: ${DONATE_URL}
+Web: ${SITE_URL}`,
   },
 } as const;
