@@ -4,14 +4,14 @@ import "./globals.css";
 import { HERO_PHOTO } from "./copy";
 
 const brand = Yanone_Kaffeesatz({
-  subsets: ["latin", "greek"],
+  subsets: ["latin"],
   weight: ["600", "700"],
   variable: "--font-brand",
   display: "swap",
 });
 
 const sans = Barlow_Condensed({
-  subsets: ["latin", "greek"],
+  subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
   display: "swap",
