@@ -9,12 +9,32 @@ export const EMAIL = "nataliakireewa@gmail.com";
 export const EMAIL_MAILTO = "mailto:nataliakireewa@gmail.com";
 export const DONATE_URL = "https://send.monobank.ua/jar/8mxMUKnQnP";
 
-export type Lang = "el" | "en" | "es";
+export type { Lang } from "./i18n";
+export { DEFAULT_LANG, isLang, langs } from "./i18n";
+import type { Lang } from "./i18n";
+
+export function urlForLang(lang: Lang): string {
+  return `${SITE_URL}/${lang}`;
+}
+
+export const ogLocale: Record<Lang, string> = {
+  en: "en_US",
+  el: "el_GR",
+  es: "es_ES",
+};
 
 export const shots: {
   src: string;
   alt: Record<Lang, string>;
 }[] = [
+  {
+    src: "https://res.cloudinary.com/dn513dy1y/image/upload/v1796122623/NK-site/listings/adoption/little-pirate-kitten/j5xait3so0ylcnh1a6jz.jpg",
+    alt: {
+      el: "Ο Πειρατής δίπλα σε κορίτσι μπροστά σε λαχανί τοίχο",
+      en: "Pirate beside a girl against a lime wall",
+      es: "Pirata junto a una niña frente a una pared verde lima",
+    },
+  },
   {
     src: "https://res.cloudinary.com/a3d6rjaj/image/upload/v1787043636/NK-site/listings/adoption/little-pirate-kitten/photo-1.jpg",
     alt: {
@@ -125,14 +145,6 @@ export const shots: {
       el: "Ένα κορίτσι κρατάει τον Πειρατή στην αγκαλιά",
       en: "A girl holding Pirate",
       es: "Una niña sostiene a Pirata en brazos",
-    },
-  },
-  {
-    src: "https://res.cloudinary.com/dn513dy1y/image/upload/v1796122623/NK-site/listings/adoption/little-pirate-kitten/j5xait3so0ylcnh1a6jz.jpg",
-    alt: {
-      el: "Ο Πειρατής δίπλα σε κορίτσι μπροστά σε λαχανί τοίχο",
-      en: "Pirate beside a girl against a lime wall",
-      es: "Pirata junto a una niña frente a una pared verde lima",
     },
   },
   {
@@ -247,14 +259,14 @@ export const copy = {
     linkCopied: "Ο σύνδεσμος αντιγράφηκε",
     whatsapp: "WhatsApp",
     telegram: "Telegram",
-    listingUrl: SITE_URL,
+    listingUrl: urlForLang("el"),
     footer: "Πειρατής · Νέα Καλλικράτεια · ψάχνει σπίτι",
     shareText: `Ο Πειρατής ψάχνει σπίτι. Κοκκινόξανθο γατάκι, 7 μηνών, 2 κιλά, Νέα Καλλικράτεια, Χαλκιδική. Τον βρήκαμε με την κόρη μου κάτω από αυτοκίνητο στη ζέστη και τον πήγαμε στον κτηνίατρο για ανώδυνο θάνατο — αλλά δεν ήταν έτοιμος. Είναι εμβολιασμένος και έχει βιβλιάριο υγείας. Μετά από καραντίνα γρίπης στο καταφύγιο τον θεραπεύουν ξανά για γρίπη γάτας, ακάρεα αυτιών και σκουλήκια. Δεν έχει το ένα μάτι, και μάλλον έχει ξοδέψει τις μισές από τις 9 ζωές του — αλλά του χρειάζεται μόνο μία αγαπημένη οικογένεια.
 
 Κάλεσε: +380681003771
 Email: nataliakireewa@gmail.com
 Δωρεά: ${DONATE_URL}
-Ιστότοπος: ${SITE_URL}`,
+Ιστότοπος: ${urlForLang("el")}`,
   },
   en: {
     htmlLang: "en",
@@ -357,14 +369,14 @@ Email: nataliakireewa@gmail.com
     linkCopied: "Link copied",
     whatsapp: "WhatsApp",
     telegram: "Telegram",
-    listingUrl: SITE_URL,
+    listingUrl: urlForLang("en"),
     footer: "Little Pirate · Nea Kallikratia · looking for a home",
     shareText: `Little Pirate needs a home. Ginger kitten, 7 months, 2 kg, in Nea Kallikratia, Halkidiki. My daughter and I found him under a car in the heat and took him to the vet for a painless death — but he wasn't ready. He is vaccinated and has a pet passport. After a shelter flu quarantine he is being treated again for cat flu, ear mites and worms. He doesn't have one eye, and has probably used up half of his 9 lives — but he just needs one loving family.
 
 Call: +380681003771
 Email: nataliakireewa@gmail.com
 Donate: ${DONATE_URL}
-Website: ${SITE_URL}`,
+Website: ${urlForLang("en")}`,
   },
   es: {
     htmlLang: "es",
@@ -467,13 +479,13 @@ Website: ${SITE_URL}`,
     linkCopied: "Enlace copiado",
     whatsapp: "WhatsApp",
     telegram: "Telegram",
-    listingUrl: SITE_URL,
+    listingUrl: urlForLang("es"),
     footer: "Pirata · Nea Kallikratia · busca hogar",
     shareText: `Pequeño Pirata busca hogar. Gatito pelirrojo, 7 meses, 2 kg, en Nea Kallikratia, Halkidiki. Lo encontramos con mi hija bajo un coche en el calor y lo llevamos al veterinario para una muerte sin dolor — pero no estaba listo. Está vacunado y tiene pasaporte. Tras una cuarentena por gripe en el refugio lo tratan otra vez por gripe felina, ácaros de oído y gusanos. No tiene un ojo, y probablemente ha gastado la mitad de sus 9 vidas — pero solo necesita una familia que lo quiera.
 
 Llamar: +380681003771
 Email: nataliakireewa@gmail.com
 Donar: ${DONATE_URL}
-Web: ${SITE_URL}`,
+Web: ${urlForLang("es")}`,
   },
 } as const;

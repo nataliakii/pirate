@@ -177,16 +177,16 @@ button {
   mix-blend-mode: difference;
 }
 
-.lang button {
+.lang a {
   border: 0;
   background: transparent;
   color: var(--white);
   padding: 8px 10px;
   font-weight: 600;
-  cursor: pointer;
+  text-decoration: none;
 }
 
-.lang button[aria-pressed="true"] {
+.lang a[aria-current="page"] {
   color: var(--red);
 }
 

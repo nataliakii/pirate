@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import {
   DONATE_URL,
@@ -10,8 +11,8 @@ import {
   PHONE_TEL,
   copy,
   shots,
-  type Lang,
 } from "./copy";
+import { langs, type Lang } from "./i18n";
 
 const CURRENT_SCALE = 1;
 const NEXT_SCALE = 0.2;
@@ -67,8 +68,7 @@ function ReelCaption({
   );
 }
 
-export function PirateSite() {
-  const [lang, setLang] = useState<Lang>("el");
+export function PirateSite({ lang }: { lang: Lang }) {
   const [copied, setCopied] = useState(false);
   const [linkCopied, setLinkCopied] = useState(false);
   const [showDock, setShowDock] = useState(false);
@@ -77,17 +77,6 @@ export function PirateSite() {
   const itemsRef = useRef<Array<HTMLElement | null>>([]);
   const beatRef = useRef(0);
   const t = copy[lang];
-
-  useEffect(() => {
-    const saved = window.localStorage.getItem("pirate-lang");
-    if (saved === "en" || saved === "el" || saved === "es") setLang(saved);
-  }, []);
-
-  useEffect(() => {
-    document.documentElement.lang = t.htmlLang;
-    document.title = t.metaTitle;
-    window.localStorage.setItem("pirate-lang", lang);
-  }, [lang, t.htmlLang, t.metaTitle]);
 
   useEffect(() => {
     const contact = document.getElementById("contact");
@@ -215,15 +204,16 @@ export function PirateSite() {
       </a>
 
       <div className="lang" role="group" aria-label={t.langLabel}>
-        <button type="button" aria-pressed={lang === "el"} onClick={() => setLang("el")}>
-          EL
-        </button>
-        <button type="button" aria-pressed={lang === "en"} onClick={() => setLang("en")}>
-          EN
-        </button>
-        <button type="button" aria-pressed={lang === "es"} onClick={() => setLang("es")}>
-          ES
-        </button>
+        {langs.map((code) => (
+          <Link
+            key={code}
+            href={`/${code}`}
+            hrefLang={code}
+            aria-current={lang === code ? "page" : undefined}
+          >
+            {code.toUpperCase()}
+          </Link>
+        ))}
       </div>
 
       <nav className="desk-nav" aria-label={t.brand}>
