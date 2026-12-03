@@ -119,6 +119,13 @@ button {
   mix-blend-mode: difference;
   padding: 20px 0;
   pointer-events: none;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.desk-nav.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .desk-nav-inner {
@@ -133,6 +140,13 @@ button {
   justify-content: flex-start;
   position: relative;
   z-index: 2;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.desk-nav-links.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .desk-nav-links a,
@@ -200,6 +214,13 @@ button {
   transform: translateX(-50%);
   mix-blend-mode: difference;
   padding: 10px;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.mobile-brand.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .mobile-nav {
@@ -210,6 +231,13 @@ button {
   width: 100%;
   z-index: 100;
   mix-blend-mode: difference;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.mobile-nav.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .mobile-nav-items {
@@ -299,9 +327,13 @@ button {
   z-index: 1;
 }
 
+.reel-item[data-focus] img {
+  object-position: var(--shot-focus, center center) !important;
+}
+
 @media (min-width: 770px) {
   .reel-item img {
-    object-position: center 18%;
+    object-position: center 28%;
   }
 }
 
@@ -551,6 +583,13 @@ button {
 
 .site-footer a {
   color: var(--red);
+}
+
+.site-footer-credit {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.4);
 }
 
 .dock {

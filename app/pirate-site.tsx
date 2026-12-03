@@ -2,11 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import {
   DONATE_URL,
   EMAIL,
   EMAIL_MAILTO,
+  PHONE_IE_LABEL,
+  PHONE_IE_TEL,
   PHONE_LABEL,
   PHONE_TEL,
   copy,
@@ -72,6 +74,8 @@ export function PirateSite({ lang }: { lang: Lang }) {
   const [copied, setCopied] = useState(false);
   const [linkCopied, setLinkCopied] = useState(false);
   const [showDock, setShowDock] = useState(false);
+  const [showNavLinks, setShowNavLinks] = useState(true);
+  const [showBrandChrome, setShowBrandChrome] = useState(true);
   const [beat, setBeat] = useState(0);
   const reelRef = useRef<HTMLElement>(null);
   const itemsRef = useRef<Array<HTMLElement | null>>([]);
@@ -87,6 +91,12 @@ export function PirateSite({ lang }: { lang: Lang }) {
       const contactVisible = !!rect && rect.top < window.innerHeight * 0.78;
       const next = !reelStillOpen && window.scrollY > 80 && !contactVisible;
       setShowDock((prev) => (prev === next ? prev : next));
+      // Keep Story / Home / Share through the photo reel; hide once you scroll into the panels.
+      setShowNavLinks((prev) => (prev === reelStillOpen ? prev : reelStillOpen));
+      // Drop fixed PIRATE chrome over contact — mix-blend difference was eating the IE number.
+      setShowBrandChrome((prev) =>
+        prev === !contactVisible ? prev : !contactVisible,
+      );
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -216,9 +226,17 @@ export function PirateSite({ lang }: { lang: Lang }) {
         ))}
       </div>
 
-      <nav className="desk-nav" aria-label={t.brand}>
+      <nav
+        className={showBrandChrome ? "desk-nav" : "desk-nav is-hidden"}
+        aria-label={t.brand}
+        aria-hidden={!showBrandChrome}
+      >
         <div className="desk-nav-inner">
-          <div className="desk-nav-links">
+          <div
+            className={
+              showNavLinks ? "desk-nav-links" : "desk-nav-links is-hidden"
+            }
+          >
             <a href="#story">{t.navStory}</a>
             <a href="#contact">{t.navHome}</a>
             <a href="#share">{t.navShare}</a>
@@ -231,10 +249,20 @@ export function PirateSite({ lang }: { lang: Lang }) {
         </div>
       </nav>
 
-      <a className="mobile-brand brand-mark" href="#top">
+      <a
+        className={
+          showBrandChrome ? "mobile-brand brand-mark" : "mobile-brand brand-mark is-hidden"
+        }
+        href="#top"
+        aria-hidden={!showBrandChrome}
+      >
         {t.brand}
       </a>
-      <nav className="mobile-nav" aria-label={t.brand}>
+      <nav
+        className={showNavLinks ? "mobile-nav" : "mobile-nav is-hidden"}
+        aria-label={t.brand}
+        aria-hidden={!showNavLinks}
+      >
         <div className="mobile-nav-items">
           <a href="#story">{t.navStory}</a>
           <a href="#contact">{t.navHome}</a>
@@ -256,6 +284,12 @@ export function PirateSite({ lang }: { lang: Lang }) {
                 <figure
                   className="reel-item"
                   key={shot.src}
+                  data-focus={shot.position ? "" : undefined}
+                  style={
+                    shot.position
+                      ? ({ ["--shot-focus"]: shot.position } as CSSProperties)
+                      : undefined
+                  }
                   ref={(node) => {
                     itemsRef.current[index] = node;
                   }}
@@ -334,6 +368,10 @@ export function PirateSite({ lang }: { lang: Lang }) {
               <p className="panel-lead">{t.contactBody}</p>
             </div>
             <div className="contact-links">
+              <a href={PHONE_IE_TEL}>
+                <strong>{t.call}</strong>
+                <span>{PHONE_IE_LABEL}</span>
+              </a>
               <a href={PHONE_TEL}>
                 <strong>{t.call}</strong>
                 <span>{PHONE_LABEL}</span>
@@ -403,10 +441,16 @@ export function PirateSite({ lang }: { lang: Lang }) {
       <footer className="site-footer">
         <span>{t.footer}</span>
         <a href={t.listingUrl}>pirate-cat.nataliaki.eu</a>
+        <p className="site-footer-credit">
+          Made with Love and Hope by{" "}
+          <a href="https://nataliaki.eu" target="_blank" rel="noreferrer">
+            nataliaki
+          </a>
+        </p>
       </footer>
 
       <div className={showDock ? "dock dock-on" : "dock"}>
-        <a className="call" href={PHONE_TEL}>
+        <a className="call" href={PHONE_IE_TEL}>
           {t.call}
         </a>
         <a className="mail" href={EMAIL_MAILTO}>

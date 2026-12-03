@@ -53,7 +53,7 @@ export async function generateMetadata({
       title: t.metaTitle,
       description: t.metaDescription,
       url: urlForLang(lang),
-      images: [{ url: HERO_PHOTO, width: 1440, height: 1920, alt: t.brand }],
+      images: [{ url: HERO_PHOTO, width: 1280, height: 720, alt: t.brand }],
       locale: ogLocale[lang],
       type: "website",
       siteName: "Pirate",
