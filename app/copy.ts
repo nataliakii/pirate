@@ -1,5 +1,4 @@
-export const HERO_PHOTO =
-  "https://res.cloudinary.com/dn513dy1y/image/upload/v1796122623/NK-site/listings/adoption/little-pirate-kitten/j5xait3so0ylcnh1a6jz.jpg";
+export const HERO_PHOTO = "/pirate/00-hero-garden.jpg";
 
 export const SITE_URL = "https://pirate-cat.nataliaki.eu";
 
@@ -28,11 +27,11 @@ export const shots: {
   alt: Record<Lang, string>;
 }[] = [
   {
-    src: "https://res.cloudinary.com/dn513dy1y/image/upload/v1796122623/NK-site/listings/adoption/little-pirate-kitten/j5xait3so0ylcnh1a6jz.jpg",
+    src: "/pirate/00-hero-garden.jpg",
     alt: {
-      el: "Ο Πειρατής δίπλα σε κορίτσι μπροστά σε λαχανί τοίχο",
-      en: "Pirate beside a girl against a lime wall",
-      es: "Pirata junto a una niña frente a una pared verde lima",
+      el: "Ο Πειρατής στην αγκαλιά κοριτσιού σε χρυσό φως κήπου",
+      en: "Pirate held by a girl in warm garden light",
+      es: "Pirata en brazos de una niña con luz dorada de jardín",
     },
   },
   {
