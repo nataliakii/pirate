@@ -72,14 +72,6 @@ export const shots: {
     },
   },
   {
-    src: "/pirate/01-tiny.jpg",
-    alt: {
-      el: "Ο μικροσκοπικός Πειρατής δίπλα στα μπολ του",
-      en: "Tiny Pirate standing by his bowls",
-      es: "El diminuto Pirata junto a sus platos",
-    },
-  },
-  {
     src: "https://res.cloudinary.com/a3d6rjaj/image/upload/v1787043642/NK-site/listings/adoption/little-pirate-kitten/tnhptdf9accpdeqnjtjd.jpg",
     alt: {
       el: "Ο Πειρατής στη στέγη ενός μικρού σπιτιού στην αυλή",
@@ -159,6 +151,15 @@ export const shots: {
       es: "Pirata tumbado en una silla de mimbre",
     },
   },
+  {
+    src: "/pirate/08-glow.jpg",
+    position: "center 42%",
+    alt: {
+      el: "Ο Πειρατής στο σκοτάδι, φωτισμένος από ζεστό φως",
+      en: "Pirate lit by a warm glow in the dark",
+      es: "Pirata iluminado por un resplandor cálido en la oscuridad",
+    },
+  },
 ];
 
 export const copy = {
@@ -167,6 +168,14 @@ export const copy = {
     metaTitle: "Πειρατής — κοκκινόξανθο γατάκι ψάχνει σπίτι",
     metaDescription:
       "Ο Πειρατής, κοκκινόξανθο γατάκι 7 μηνών στη Νέα Καλλικράτεια. Το ένα μάτι δεν βλέπει. Εμβολιασμένος, με βιβλιάριο. Ψάχνει σπίτι. +380681003771",
+    metaKeywords: [
+      "υιοθεσία γάτας",
+      "γατάκι",
+      "Νέα Καλλικράτεια",
+      "Χαλκιδική",
+      "Πειρατής",
+      "cat adoption Greece",
+    ],
     brand: "Πειρατής",
     langLabel: "Γλώσσα",
     navStory: "Ιστορία",
@@ -182,7 +191,6 @@ export const copy = {
       "Τον πήγαμε να φύγει ήρεμα.",
       "Δεν ήταν έτοιμος.",
       "Το ένα μάτι βαριά φλεγμονή.",
-      "Ακόμα μικροσκοπικός.",
       "Κρατιέται.",
       "Με αυτό το μάτι δεν θα ξαναδεί.",
       "Τα πάει καλά με παιδιά, σκύλους και γάτες.",
@@ -277,6 +285,15 @@ Email: nataliakireewa@gmail.com
     metaTitle: "Little Pirate — a ginger kitten needs a home",
     metaDescription:
       "Little Pirate, a 7-month ginger kitten in Nea Kallikratia. One eye no longer sees. Vaccinated, pet passport. Looking for a home. +380681003771",
+    metaKeywords: [
+      "cat adoption",
+      "kitten for adoption",
+      "Nea Kallikratia",
+      "Halkidiki",
+      "ginger kitten",
+      "adopt a cat Greece",
+      "Little Pirate",
+    ],
     brand: "Pirate",
     langLabel: "Language",
     navStory: "Story",
@@ -292,7 +309,6 @@ Email: nataliakireewa@gmail.com
       "We took him to let him go gently.",
       "He wasn't ready.",
       "One eye badly inflamed.",
-      "Still tiny.",
       "Holding on.",
       "That eye will not see again.",
       "Fine with children, dogs, and cats.",
@@ -387,6 +403,15 @@ Website: ${urlForLang("en")}`,
     metaTitle: "Pequeño Pirata — un gatito pelirrojo busca hogar",
     metaDescription:
       "Pequeño Pirata, gatito pelirrojo de 7 meses en Nea Kallikratia. Un ojo ya no ve. Vacunado, con pasaporte. Busca hogar. +380681003771",
+    metaKeywords: [
+      "adopción de gatos",
+      "gatito en adopción",
+      "Nea Kallikratia",
+      "Halkidiki",
+      "gatito pelirrojo",
+      "adoptar gato Grecia",
+      "Pequeño Pirata",
+    ],
     brand: "Pirata",
     langLabel: "Idioma",
     navStory: "Historia",
@@ -402,7 +427,6 @@ Website: ${urlForLang("en")}`,
       "Lo llevamos para dejarlo ir en paz.",
       "No estaba listo.",
       "Un ojo muy inflamado.",
-      "Todavía diminuto.",
       "Aguanta.",
       "Ese ojo no volverá a ver.",
       "Se lleva bien con niños, perros y gatos.",

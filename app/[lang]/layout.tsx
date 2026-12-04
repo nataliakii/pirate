@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Barlow_Condensed, Yanone_Kaffeesatz } from "next/font/google";
 import "../globals.css";
 import {
+  DEFAULT_LANG,
   HERO_PHOTO,
   SITE_URL,
   copy,
@@ -40,25 +41,62 @@ export async function generateMetadata({
   const lang = raw as Lang;
   const t = copy[lang];
 
+  const pageUrl = urlForLang(lang);
+  const languageAlternates: Record<string, string> = Object.fromEntries(
+    langs.map((code) => [code, urlForLang(code)]),
+  );
+  languageAlternates["x-default"] = urlForLang(DEFAULT_LANG);
+
   return {
+    metadataBase: new URL(SITE_URL),
     title: t.metaTitle,
     description: t.metaDescription,
+    applicationName: "Pirate",
+    keywords: [...t.metaKeywords],
+    authors: [{ name: "nataliaki", url: "https://nataliaki.eu" }],
+    creator: "nataliaki",
+    publisher: "nataliaki",
+    category: "pets",
     alternates: {
-      canonical: urlForLang(lang),
-      languages: Object.fromEntries(
-        langs.map((code) => [code, urlForLang(code)]),
-      ),
+      canonical: pageUrl,
+      languages: languageAlternates,
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
     },
     openGraph: {
       title: t.metaTitle,
       description: t.metaDescription,
-      url: urlForLang(lang),
-      images: [{ url: HERO_PHOTO, width: 1280, height: 720, alt: t.brand }],
+      url: pageUrl,
+      images: [
+        {
+          url: HERO_PHOTO,
+          width: 1280,
+          height: 720,
+          alt: t.brand,
+        },
+      ],
       locale: ogLocale[lang],
+      alternateLocale: langs
+        .filter((code) => code !== lang)
+        .map((code) => ogLocale[code]),
       type: "website",
       siteName: "Pirate",
     },
-    metadataBase: new URL(SITE_URL),
+    twitter: {
+      card: "summary_large_image",
+      title: t.metaTitle,
+      description: t.metaDescription,
+      images: [HERO_PHOTO],
+    },
   };
 }
 
