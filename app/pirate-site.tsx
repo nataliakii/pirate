@@ -42,7 +42,7 @@ function ReelCaption({
   }
 
   if (beat < closeStart) {
-    const count = beat - punchStart + 1;
+    const count = Math.min(beat - punchStart + 1, punch.length);
     const parts = punch.slice(0, count);
     return (
       <p className="reel-line reel-line-punch" key={`punch-${count}`}>
@@ -51,6 +51,26 @@ function ReelCaption({
             key={`${count}-${index}`}
             className={
               index === parts.length - 1
+                ? "reel-line-part is-live"
+                : "reel-line-part is-said"
+            }
+          >
+            {part}
+          </span>
+        ))}
+      </p>
+    );
+  }
+
+  if (close.length === 0) {
+    if (punch.length === 0) return null;
+    return (
+      <p className="reel-line reel-line-punch" key="punch-hold">
+        {punch.map((part, index) => (
+          <span
+            key={`hold-${index}`}
+            className={
+              index === punch.length - 1
                 ? "reel-line-part is-live"
                 : "reel-line-part is-said"
             }

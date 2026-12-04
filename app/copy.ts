@@ -203,10 +203,9 @@ export const copy = {
     reelPunch: [
       "Δεν έχει το ένα μάτι,",
       "και μάλλον έχει ξοδέψει τις μισές από τις 9 ζωές του —",
-      "αλλά του χρειάζεται μόνο",
-      "μία αγαπημένη οικογένεια.",
+      "αλλά του χρειάζεται μόνο μία αγαπημένη οικογένεια.",
     ],
-    reelClose: ["Ίσως είσαι εσύ.", "Νέα Καλλικράτεια. Γράψε."],
+    reelClose: [],
 
     aside:
       "Κοκκινόξανθος, 7 μηνών, 2 κιλά, ένα μάτι. Νέα Καλλικράτεια. Αν σου μιλάει — γράψε.",
@@ -321,10 +320,9 @@ Email: nataliakireewa@gmail.com
     reelPunch: [
       "He doesn't have one eye,",
       "and has probably used up half of his 9 lives —",
-      "but he just needs",
-      "one loving family.",
+      "but he just needs one loving family.",
     ],
-    reelClose: ["Maybe it's you.", "Nea Kallikratia. Write."],
+    reelClose: [],
 
     aside:
       "Ginger, 7 months, 2 kg, one eye. Nea Kallikratia. If that lands — write.",
@@ -439,10 +437,9 @@ Website: ${urlForLang("en")}`,
     reelPunch: [
       "No tiene un ojo,",
       "y probablemente ha gastado la mitad de sus 9 vidas —",
-      "pero solo necesita",
-      "una familia que lo quiera.",
+      "pero solo necesita una familia que lo quiera.",
     ],
-    reelClose: ["Quizá eres tú.", "Nea Kallikratia. Escribe."],
+    reelClose: [],
 
     aside:
       "Pelirrojo, 7 meses, 2 kg, un ojo. Nea Kallikratia. Si te llega — escribe.",
